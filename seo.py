@@ -144,11 +144,16 @@ def graph(*nodes):
             + "\n</script>")
 
 
+# Search Console (abhijeetvzm, 2 Dec 2026) — keep, or the property loses verification
+GSC_VERIFY = "FQZWqsaVQCEdPfLz_p4v2atLsy4x3AfW-71Dqamol6g"
+
+
 def head_meta(*, slug, title, desc, image=None, kind="website"):
     """Extra <head> tags: robots, social cards, locale, geo."""
     img = image or (SITE + "/assets/img/building.jpg")
     url = f"{SITE}/{slug}"
-    return f"""<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1">
+    return f"""<meta name="google-site-verification" content="{GSC_VERIFY}">
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1">
 <meta property="og:site_name" content="{NAME}">
 <meta property="og:locale" content="en_IN">
 <meta property="og:url" content="{url}">
